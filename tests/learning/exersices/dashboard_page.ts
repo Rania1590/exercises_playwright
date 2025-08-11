@@ -1,4 +1,5 @@
 import { Page } from "@playwright/test";
+import { LoginPage } from "../../../src/pages/pmtool/login_page.ts";
 
 export class DashboardPage {
   readonly page: Page;
@@ -9,10 +10,12 @@ export class DashboardPage {
     this.loginButton = page.locator("#user_dropdown");
     this.logoutButton = page.locator("#logout");
   }
-  async clicklogin() {
+  async clicklogin(): Promise<this> {
     await this.loginButton.click();
+    return this;
   }
-  async clicklogout() {
+  async clicklogout(): Promise<LoginPage> {
     await this.logoutButton.click();
+    return new LoginPage(this.page);
   }
 }
